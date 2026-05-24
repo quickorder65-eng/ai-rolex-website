@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rolex Concept Landing Page</title>
+
+  <style>
+    /* Basic reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #080808;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Reusable styles */
+    .container {
+      width: 90%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: #d6b25e;
+      font-weight: 600;
+    }
+
+    .section-text {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      text-align: center;
+      color: #cfcfcf;
+      font-size: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #d6b25e;
+      color: #090909;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 8, 0.95);
+      border-bottom: 1px solid rgba(214, 178, 94, 0.25);
+    }
+
+    .navbar {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: #d6b25e;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 14px;
+      color: #e8e8e8;
+    }
+
+    .nav-links a {
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #d6b25e;
+    }
+
+    /* Hero section */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      background: radial-gradient(circle at center, #222 0%, #090909 55%, #000 100%);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-text h1 {
+      font-size: 58px;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .hero-text h1 span {
+      color: #d6b25e;
+    }
+
+    .hero-text p {
+      color: #cfcfcf;
+      font-size: 18px;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero-image {
+      background: linear-gradient(145deg, #181818, #050505);
+      border: 1px solid rgba(214, 178, 94, 0.35);
+      border-radius: 30px;
+      padding: 35px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+      transition: 0.3s ease;
+    }
+
+    .hero-image:hover {
+      transform: translateY(-6px);
+    }
+
+    .placeholder-watch {
+      width: 100%;
+      height: 430px;
+      border-radius: 24px;
+      background:
+        linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.35)),
+        url("https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Watch cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background: #111111;
+      border: 1px solid rgba(214, 178, 94, 0.22);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(214, 178, 94, 0.65);
+    }
+
+    .card-img {
+      height: 240px;
+      background: #1c1c1c;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card:nth-child(1) .card-img {
+      background-image: url("https://images.unsplash.com/photo-1629581678313-36cf745a9af9?auto=format&fit=crop&w=700&q=80");
+    }
+
+    .card:nth-child(2) .card-img {
+      background-image: url("https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=700&q=80");
+    }
+
+    .card:nth-child(3) .card-img {
+      background-image: url("https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=700&q=80");
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    .card-body h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #d6b25e;
+    }
+
+    .card-body p {
+      color: #c8c8c8;
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+
+    .status {
+      display: inline-block;
+      color: #ffffff;
+      border: 1px solid rgba(214, 178, 94, 0.5);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    /* About section */
+    .about-box {
+      background: linear-gradient(145deg, #101010, #171717);
+      border: 1px solid rgba(214, 178, 94, 0.22);
+      border-radius: 24px;
+      padding: 45px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .about-box p {
+      color: #d4d4d4;
+      font-size: 17px;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .feature {
+      background: #111111;
+      padding: 35px 25px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: 0.3s ease;
+    }
+
+    .feature:hover {
+      border-color: rgba(214, 178, 94, 0.5);
+      transform: translateY(-5px);
+    }
+
+    .feature-icon {
+      font-size: 34px;
+      margin-bottom: 16px;
+      color: #d6b25e;
+    }
+
+    .feature h3 {
+      margin-bottom: 10px;
+      font-size: 21px;
+    }
+
+    .feature p {
+      color: #c7c7c7;
+      font-size: 15px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .gallery-item {
+      height: 220px;
+      border-radius: 20px;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(214, 178, 94, 0.2);
+      transition: 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03);
+      opacity: 0.85;
+    }
+
+    .gallery-item:nth-child(1) {
+      background-image: url("https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80");
+    }
+
+    .gallery-item:nth-child(2) {
+      background-image: url("https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?auto=format&fit=crop&w=600&q=80");
+    }
+
+    .gallery-item:nth-child(3) {
+      background-image: url("https://images.unsplash.com/photo-1604242692760-2f7b0c26856d?auto=format&fit=crop&w=600&q=80");
+    }
+
+    .gallery-item:nth-child(4) {
+      background-image: url("https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=600&q=80");
+    }
+
+    /* CTA section */
+    .cta {
+      background: linear-gradient(135deg, #151515, #050505);
+      text-align: center;
+      border-top: 1px solid rgba(214, 178, 94, 0.2);
+      border-bottom: 1px solid rgba(214, 178, 94, 0.2);
+    }
+
+    .cta h2 {
+      font-size: 40px;
+      color: #d6b25e;
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: #d2d2d2;
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      background: #050505;
+      color: #999;
+      font-size: 14px;
+    }
+
+    footer .footer-logo {
+      color: #d6b25e;
+      font-size: 22px;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    footer .disclaimer {
+      margin-top: 8px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile responsive design */
+    @media (max-width: 900px) {
+      .hero-content,
+      .cards,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 42px;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        height: auto;
+        padding: 20px 0;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero-text h1 {
+        font-size: 34px;
+      }
+
+      .hero-text p {
+        font-size: 16px;
+      }
+
+      .placeholder-watch {
+        height: 300px;
+      }
+
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 29px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container navbar">
+      <div class="logo">ROLEX</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div class="hero-text fade-in">
+        <h1>Luxury Watches Built With <span>Precision</span></h1>
+        <p>
+          Discover a simple concept landing page inspired by the elegance, heritage,
+          and timeless design of luxury Rolex watches.
+        </p>
+        <a href="#collection" class="btn">Explore Collection</a>
+      </div>
+
+      <div class="hero-image fade-in">
+        <div class="placeholder-watch" aria-label="Luxury watch image placeholder"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Section -->
+  <section class="section" id="collection">
+    <div class="container">
+      <h2 class="section-title fade-in">Featured Collection</h2>
+      <p class="section-text fade-in">
+        A small selection of iconic watch styles, presented in a clean and simple luxury layout.
+      </p>
+
+      <div class="cards">
+        <div class="card fade-in">
+          <div class="card-img"></div>
+          <div class="card-body">
+            <h3>Submariner</h3>
+            <p>A classic diving-inspired watch known for strength, elegance, and everyday luxury.</p>
+            <span class="status">From $10,000 • Available</span>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-img"></div>
+          <div class="card-body">
+            <h3>Daytona</h3>
+            <p>A bold chronograph-style watch with a sporty look and a premium collector feel.</p>
+            <span class="status">Price on Request</span>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="card-img"></div>
+          <div class="card-body">
+            <h3>Datejust</h3>
+            <p>A refined and timeless watch made for formal style, daily wear, and luxury taste.</p>
+            <span class="status">From $8,500 • Limited</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title fade-in">About Rolex</h2>
+      <p class="section-text fade-in">
+        Heritage, quality, and luxury have made Rolex one of the most recognized names in watchmaking.
+      </p>
+
+      <div class="about-box fade-in">
+        <p>
+          Rolex watches are often associated with Swiss craftsmanship, premium materials,
+          and timeless design. This simple concept page presents that luxury feeling in a clean,
+          dark, and easy-to-understand landing page style. The design is intentionally basic,
+          readable, and similar to a common AI-generated luxury website.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title fade-in">Why People Admire These Watches</h2>
+      <p class="section-text fade-in">
+        Simple feature blocks with a premium feeling and basic hover effects.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature fade-in">
+          <div class="feature-icon">✦</div>
+          <h3>Swiss Precision</h3>
+          <p>Designed with attention to accuracy, reliability, and long-lasting performance.</p>
+        </div>
+
+        <div class="feature fade-in">
+          <div class="feature-icon">◆</div>
+          <h3>Premium Materials</h3>
+          <p>Inspired by gold, steel, sapphire crystal, and other refined watchmaking materials.</p>
+        </div>
+
+        <div class="feature fade-in">
+          <div class="feature-icon">◈</div>
+          <h3>Timeless Design</h3>
+          <p>A luxury style that stays elegant through trends, seasons, and generations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <h2 class="section-title fade-in">Gallery</h2>
+      <p class="section-text fade-in">
+        Placeholder lifestyle and watch images for a simple premium visual section.
+      </p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item fade-in"></div>
+        <div class="gallery-item fade-in"></div>
+        <div class="gallery-item fade-in"></div>
+        <div class="gallery-item fade-in"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / CTA Section -->
+  <section class="section cta" id="contact">
+    <div class="container fade-in">
+      <h2>Explore Timeless Luxury</h2>
+      <p>
+        This is a simple concept landing page for luxury watch presentation. No real shop,
+        checkout, or official brand functionality is included.
+      </p>
+      <a href="#home" class="btn">Back to Top</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">ROLEX</div>
+    <p>Luxury Watch Concept Landing Page</p>
+    <p class="disclaimer">This is a concept website and is not affiliated with Rolex.</p>
+  </footer>
+
+  <script>
+    // Basic fade-in animation when elements enter the screen
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    fadeElements.forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
